@@ -187,6 +187,24 @@ jobs:
           path: tools/release/work/android-v8
           key: ${{ runner.os }}-${{ runner.arch }}-android-v8-${{ hashFiles('tools/build_scripts/prepare_android_v8.py', 'apps/flutter/native/operit-flutter-bridge/Cargo.lock') }}
 
+      - name: Verify CMake and Ninja toolchain
+        shell: pwsh
+        run: |
+          $cmakePath = Get-Command cmake -ErrorAction SilentlyContinue
+          if (-not $cmakePath) {
+            $androidCmake = Get-ChildItem -Path "C:\Android\android-sdk\cmake" -Recurse -Filter "cmake.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+            if (-not $androidCmake) { throw "CMake not found" }
+            "$(Split-Path $androidCmake)" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          }
+          $ninjaPath = Get-Command ninja -ErrorAction SilentlyContinue
+          if (-not $ninjaPath) {
+            $androidNinja = Get-ChildItem -Path "C:\Android\android-sdk\cmake" -Recurse -Filter "ninja.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+            if (-not $androidNinja) { throw "Ninja not found" }
+            "$(Split-Path $androidNinja)" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          }
+          cmake --version
+          ninja --version
+
       - name: Build and package Android app
         shell: pwsh
         run: |
