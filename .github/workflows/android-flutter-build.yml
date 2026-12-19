@@ -120,6 +120,12 @@ jobs:
         shell: bash
         run: npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
 
+      - name: Install Emscripten (for WASM plugins)
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+          actions-cache-folder: emsdk-cache
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
         with:
