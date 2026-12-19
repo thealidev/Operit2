@@ -676,6 +676,9 @@ fn validate_png_container(path: &str, bytes: &[u8]) -> Result<Option<(u32, u32)>
                 dimensions = Some((width, height));
                 saw_ihdr = true;
             }
+            b"PLTE" => {
+                // Palette chunk is a valid critical chunk for palette-based PNGs
+            }
             b"IDAT" => {
                 if ended_idat { return Err(media_error(path, "PNG IDAT chunks must be contiguous")); }
                 saw_idat = true;
