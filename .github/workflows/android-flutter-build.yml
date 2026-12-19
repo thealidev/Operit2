@@ -117,12 +117,13 @@ jobs:
 
       - name: Install TypeScript tooling
         working-directory: apps/flutter/app
-        shell: bash
+        shell: pwsh
         run: |
           npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
-          # Ensure TypeScript compiler is accessible on PATH
-          echo "$(pwd)/.ci-tools/typescript/node_modules/.bin" >> "$GITHUB_PATH"
-          ls .ci-tools/typescript/node_modules/.bin/tsc*
+          $tsBin = Resolve-Path ".ci-tools/typescript/node_modules/.bin/tsc.cmd"
+          Write-Host "TypeScript compiler at: $tsBin"
+          $tsDir = Split-Path $tsBin
+          "$tsDir" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
