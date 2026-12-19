@@ -34,8 +34,12 @@ jobs:
             gzip \
             patch \
             pkg-config \
+            python3 \
+            python3-pip \
+            powershell \
             tar \
             unzip \
+            wget \
             xz-utils
 
       - name: Fetch Android runtime sources
@@ -110,6 +114,11 @@ jobs:
         working-directory: apps/flutter/app
         shell: pwsh
         run: fvm install --skip-pub-get
+
+      - name: Install TypeScript tooling
+        working-directory: apps/flutter/app
+        shell: bash
+        run: npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
