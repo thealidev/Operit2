@@ -125,6 +125,11 @@ jobs:
           $tsDir = Split-Path $tsBin
           "$tsDir" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
+      - name: Install Emscripten (for WASM plugins)
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.10
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
         with:
