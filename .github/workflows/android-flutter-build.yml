@@ -121,14 +121,8 @@ jobs:
         run: |
           npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
           # Ensure TypeScript compiler is accessible on PATH
-          echo "$(pwd -W)/.ci-tools/typescript/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "$(pwd)/.ci-tools/typescript/node_modules/.bin" >> "$GITHUB_PATH"
           ls .ci-tools/typescript/node_modules/.bin/tsc*
-
-      - name: Install Emscripten (for WASM plugins)
-        uses: mymindstorm/setup-emsdk@v14
-        with:
-          version: 4.0.10
-          actions-cache-folder: emsdk-cache
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
