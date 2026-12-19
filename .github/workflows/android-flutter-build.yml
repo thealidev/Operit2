@@ -207,6 +207,8 @@ jobs:
 
       - name: Build and package Android app
         shell: pwsh
+        env:
+          CMAKE: C:\Program Files\CMake\bin\cmake.exe
         run: |
           $version = (Select-String -Path apps/flutter/app/pubspec.yaml -Pattern '^version:\s*(\d+\.\d+\.\d+)\+(\d+)\s*$').Matches
           if ($version.Count -ne 1) {
@@ -216,6 +218,8 @@ jobs:
 
       - name: Build and package Android module
         shell: pwsh
+        env:
+          CMAKE: C:\Program Files\CMake\bin\cmake.exe
         run: python tools/build_scripts/build_android_module_release.py --enforce-lockfile
 
       - name: Upload Android artifacts
