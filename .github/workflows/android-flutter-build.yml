@@ -118,7 +118,9 @@ jobs:
       - name: Install TypeScript tooling
         working-directory: apps/flutter/app
         shell: bash
-        run: npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
+        run: |
+          npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
+          echo "$(pwd)/.ci-tools/typescript/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Install Emscripten (for WASM plugins)
         uses: mymindstorm/setup-emsdk@v14
