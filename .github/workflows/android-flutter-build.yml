@@ -34,8 +34,12 @@ jobs:
             gzip \
             patch \
             pkg-config \
+            python3 \
+            python3-pip \
+            powershell \
             tar \
             unzip \
+            wget \
             xz-utils
 
       - name: Fetch Android runtime sources
